@@ -328,6 +328,42 @@ a:hover {
   color: var(--text-body);
 }
 
+.news-older {
+  display: none;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.news-older.expanded {
+  display: flex;
+}
+
+.news-toggle-wrap {
+  margin-top: 0.85rem;
+}
+
+.news-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: inherit;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.news-toggle-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: var(--link);
+}
+
 /* ==========================================================================
    Research Interests
    ========================================================================== */

@@ -1,10 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
   initNavScroll();
+  initNewsToggle();
   initBibTeX();
   initGalleryTabs();
   initLightbox();
   initAnimatedFavicon();
 });
+
+function initNewsToggle() {
+  const toggleBtn = document.getElementById("news-toggle");
+  const olderBox = document.getElementById("news-older");
+  if (!toggleBtn || !olderBox) return;
+
+  const count = olderBox.querySelectorAll(".news-row").length;
+  toggleBtn.addEventListener("click", () => {
+    const isExpanded = olderBox.classList.toggle("expanded");
+    toggleBtn.setAttribute("aria-expanded", String(isExpanded));
+    toggleBtn.textContent = isExpanded
+      ? "Hide earlier news ▴"
+      : `Show earlier news (${count}) ▾`;
+  });
+}
 
 function initNavScroll() {
   const sections = document.querySelectorAll("section[id]");
@@ -117,8 +133,10 @@ function initAnimatedFavicon() {
   const favicon = document.getElementById("favicon") || document.querySelector("link[rel*='icon']");
   if (!favicon) return;
 
-  const normalSrc = "images/favicon-32x32.png";
-  const blinkSrc = "images/cat-blink.png";
+  const href = favicon.getAttribute("href") || "";
+  const prefix = href.startsWith("../") ? "../" : "";
+  const normalSrc = `${prefix}images/favicon-32x32.png`;
+  const blinkSrc = `${prefix}images/cat-blink.png`;
 
   // Preload blink frame
   const preload = new Image();
